@@ -1,0 +1,43 @@
+{
+  "symbol": "BTC/USDT",
+  "horizon": "5m",
+  "created_at": "2026-11-04T22:45:35.344592+00:00",
+  "strategy_version": 12,
+  "barrier_config": {
+    "tp_atr": 5.25,
+    "sl_atr": 2.625,
+    "minimum_risk_reward": 2.0,
+    "atr_windows": [
+      14
+    ],
+    "minimum_stop_pct": 0.003,
+    "stop_padding": 1.75,
+    "tp_extension_factor": 1.05,
+    "minimum_signal_score": 70.0
+  },
+  "candles": 3919,
+  "folds_evaluated": 4,
+  "oos_samples": 1568,
+  "direction_accuracy_pct": 49.78,
+  "mae_pct": 0.07338,
+  "naive_mae_pct": 0.07338,
+  "improvement_vs_naive_pct": 0.0,
+  "info_coefficient": 0.023,
+  "triple_barrier": {
+    "oos_samples": 1568,
+    "logloss_improvement_pct": -5.76,
+    "decisive_accuracy_pct": 77.92,
+    "signals_before_overlap_filter": 783,
+    "trades": 51,
+    "assumed_round_trip_cost_pct": 0.26,
+    "win_rate_pct": 19.61,
+    "avg_trade_pct": -0.2778,
+    "avg_r": -0.749,
+    "total_return_pct": -14.168,
+    "profit_factor": 0.179,
+    "min_confidence": 0.7,
+    "min_signal_score": 70.0,
+    "min_adx": 22.0
+  },
+  "duration_seconds": 8.1
+}

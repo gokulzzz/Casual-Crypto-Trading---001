@@ -1,0 +1,29 @@
+{
+  "symbol": "ETH/USDT",
+  "horizon": "1m",
+  "created_at": "2026-11-04T20:57:21.443695+00:00",
+  "candles": 3919,
+  "folds_evaluated": 4,
+  "oos_samples": 1568,
+  "direction_accuracy_pct": 50.0,
+  "mae_pct": 0.05638,
+  "naive_mae_pct": 0.05631,
+  "improvement_vs_naive_pct": -0.12,
+  "info_coefficient": -0.0849,
+  "triple_barrier": {
+    "oos_samples": 1568,
+    "logloss_improvement_pct": 0.83,
+    "decisive_accuracy_pct": 49.62,
+    "signals_before_overlap_filter": 140,
+    "trades": 19,
+    "assumed_round_trip_cost_pct": 0.26,
+    "win_rate_pct": 5.26,
+    "avg_trade_pct": -0.3059,
+    "avg_r": -1.854,
+    "total_return_pct": -5.812,
+    "profit_factor": 0.01,
+    "min_confidence": 0.65,
+    "min_adx": 22.0
+  },
+  "duration_seconds": 4.9
+}

@@ -1,0 +1,28 @@
+[
+  {
+    "symbol_tf": "ETH_USDT_5m",
+    "side": "BUY",
+    "direction": "LONG",
+    "entry_price": 1684.03,
+    "stop_loss": 1681.80986463,
+    "take_profit": 1688.47027074,
+    "quantity": 45.042298,
+    "score_5m": 0.855,
+    "score_15m": 0.762,
+    "mapo_5m": 0.274,
+    "status": "OPEN"
+  },
+  {
+    "symbol_tf": "XRP_USDT_5m",
+    "side": "SELL",
+    "direction": "SHORT",
+    "entry_price": 0.9407,
+    "stop_loss": 0.94196258,
+    "take_profit": 0.93817484,
+    "quantity": 79202.787585,
+    "score_5m": -0.45,
+    "score_15m": -0.08,
+    "mapo_5m": -0.248,
+    "status": "OPEN"
+  }
+]

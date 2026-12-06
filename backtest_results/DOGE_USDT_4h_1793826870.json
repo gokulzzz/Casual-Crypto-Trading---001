@@ -1,0 +1,35 @@
+{
+  "symbol": "DOGE/USDT",
+  "horizon": "4h",
+  "created_at": "2026-11-04T21:14:30.434423+00:00",
+  "strategy_version": 2,
+  "barrier_config": {
+    "tp_atr": 3.0,
+    "sl_atr": 1.5,
+    "minimum_risk_reward": 2.0
+  },
+  "candles": 3919,
+  "folds_evaluated": 4,
+  "oos_samples": 1568,
+  "direction_accuracy_pct": 47.38,
+  "mae_pct": 0.87859,
+  "naive_mae_pct": 0.87698,
+  "improvement_vs_naive_pct": -0.18,
+  "info_coefficient": -0.0065,
+  "triple_barrier": {
+    "oos_samples": 1568,
+    "logloss_improvement_pct": -4.84,
+    "decisive_accuracy_pct": 71.93,
+    "signals_before_overlap_filter": 551,
+    "trades": 44,
+    "assumed_round_trip_cost_pct": 0.26,
+    "win_rate_pct": 38.64,
+    "avg_trade_pct": 0.0613,
+    "avg_r": -0.023,
+    "total_return_pct": 2.699,
+    "profit_factor": 1.032,
+    "min_confidence": 0.65,
+    "min_adx": 22.0
+  },
+  "duration_seconds": 7.8
+}

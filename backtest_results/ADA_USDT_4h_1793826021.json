@@ -1,0 +1,29 @@
+{
+  "symbol": "ADA/USDT",
+  "horizon": "4h",
+  "created_at": "2026-11-04T21:00:21.021511+00:00",
+  "candles": 3919,
+  "folds_evaluated": 4,
+  "oos_samples": 1568,
+  "direction_accuracy_pct": 51.57,
+  "mae_pct": 1.07967,
+  "naive_mae_pct": 1.07778,
+  "improvement_vs_naive_pct": -0.17,
+  "info_coefficient": -0.0066,
+  "triple_barrier": {
+    "oos_samples": 1568,
+    "logloss_improvement_pct": -1.15,
+    "decisive_accuracy_pct": 55.63,
+    "signals_before_overlap_filter": 358,
+    "trades": 34,
+    "assumed_round_trip_cost_pct": 0.26,
+    "win_rate_pct": 52.94,
+    "avg_trade_pct": -0.6783,
+    "avg_r": -0.131,
+    "total_return_pct": -23.063,
+    "profit_factor": 0.723,
+    "min_confidence": 0.65,
+    "min_adx": 22.0
+  },
+  "duration_seconds": 5.0
+}

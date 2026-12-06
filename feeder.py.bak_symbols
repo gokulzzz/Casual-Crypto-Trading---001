@@ -1,0 +1,50 @@
+"""Crypto market data normalization helpers used by the 24/7 feed."""
+from __future__ import annotations
+
+import pandas as pd
+
+OHLCV_COLUMNS = ["Open", "High", "Low", "Close", "Volume"]
+
+
+def normalize_symbol(symbol: str, quote="USDT") -> str:
+    value = (symbol or "BTC/USDT").strip().upper().replace("-", "/").replace("_", "/")
+    if ":" in value:
+        value = value.split(":", 1)[0]
+    if "/" in value:
+        base, _, q = value.partition("/")
+        return f"{base}/{q or quote}"
+    for q in ("USDT", "USDC", "BUSD", "USD"):
+        if value.endswith(q) and len(value) > len(q):
+            return f"{value[:-len(q)]}/{q}"
+    return f"{value}/{quote}"
+
+
+def normalize_ohlcv(rows):
+    """Normalize CCXT rows or Binance kline rows to a UTC indexed frame."""
+    if not rows:
+        return None
+    normalized = []
+    for row in rows:
+        if isinstance(row, dict):
+            normalized.append([row.get("timestamp", row.get("t")), row.get("open", row.get("o")),
+                               row.get("high", row.get("h")), row.get("low", row.get("l")),
+                               row.get("close", row.get("c")), row.get("volume", row.get("v"))])
+        else:
+            normalized.append(list(row[:6]))
+    frame = pd.DataFrame(normalized, columns=["timestamp"] + OHLCV_COLUMNS)
+    frame["timestamp"] = pd.to_datetime(frame["timestamp"], unit="ms", utc=True)
+    frame = frame.set_index("timestamp")
+    frame[OHLCV_COLUMNS] = frame[OHLCV_COLUMNS].apply(pd.to_numeric, errors="coerce")
+    return frame.dropna().loc[lambda x: ~x.index.duplicated(keep="last")].sort_index()
+
+
+def normalize_order_book(bids, asks, limit=20):
+    return {"bids": [[float(p), float(q)] for p, q in bids[:limit]],
+            "asks": [[float(p), float(q)] for p, q in asks[:limit]]}
+
+
+def binance_streams(symbols):
+    """Return Binance combined streams for 1m candles, trades, ticker and depth."""
+    names = [normalize_symbol(s).replace("/", "").lower() for s in symbols]
+    return [f"{s}@kline_1m" for s in names] + [f"{s}@aggTrade" for s in names] + \
+           [f"{s}@ticker" for s in names] + [f"{s}@depth20@1000ms" for s in names]
